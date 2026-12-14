@@ -45,16 +45,13 @@ const feed = await parser.parseURL(
 });
 
 builder.defineStreamHandler(async ({ id }) => {
-  const videoId = id.replace("yt_", "");
-
-  return {
-    streams: [
-      {
-        title: "Deschide pe YouTube",
-        externalUrl: "https://www.youtube.com/watch?v=" + videoId
-      }
-    ]
-  };
+    const videoId = id.replace("yt_", "");
+    return {
+        streams: [{
+            title: "YouTube",
+            ytId: videoId
+        }]
+    };
 });
 
 serveHTTP(builder.getInterface(), {
