@@ -12,64 +12,29 @@ const manifest = {
   description: "Videoclipurile canalului Sorin Dima",
   resources: ["catalog", "meta", "stream"],
   types: ["movie"],
- catalogs: [
-  {
-    type: "movie",
-    id: "sorin-recente",
-    name: "Videoclipuri recente"
-  },
-  {
-    type: "movie",
-    id: "sorin-calatorii",
-    name: "Călătorii"
-  },
-  {
-    type: "movie",
-    id: "sorin-tutoriale",
-    name: "Tutoriale"
-  },
-  {
-    type: "movie",
-    id: "sorin-dima-videos",
-    name: "Sorin video"
-  }
-],
-idPrefixes: ["yt_"]
+  catalogs: [
+    {
+      type: "movie",
+      id: "sorin-dima-videos",
+      name: "SORIN DIMA VIDEO"
+    }
+  ],
+  idPrefixes: ["yt_"]
 };
 
 const builder = new addonBuilder(manifest);
 
-builder.defineCatalogHandler(async ({ id }) => {
-  let feed;
-
-  if (id === "sorin-calatorii") {
-    feed = await parser.parseURL(
-      "https://www.youtube.com/feeds/videos.xml?playlist_id=PLGxIrLF7u-udj283uHCWPTv4ZW1BeFKn9"
-    );
-  } else if (id === "sorin-tutoriale") {
-    feed = await parser.parseURL(
-      "https://www.youtube.com/feeds/videos.xml?playlist_id=PLGxIrLF7u-ue0w3J9VJcYkvT-RtgdXJga"
-    );
-  } else {
-    feed = await parser.parseURL(
-      "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID
-    );
-  }
-
-  let videos = feed.items.sort(
-    (a, b) => new Date(b.pubDate) - new Date(a.pubDate)
+builder.defineCatalogHandler(async () => {
+const feed = await parser.parseURL(
+    "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID
   );
 
-  if (id === "sorin-recente") {
-    videos = videos.slice(0, 5);
-  }
-
-  const metas = videos.map(video => {
+  const metas = feed.items.map(video => {
     const videoId = video.id.split(":").pop();
 
     return {
       id: "yt_" + videoId,
-      posterShape: "landscape",
+      type: "movie",
       name: video.title,
       poster: "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg",
       description: video.contentSnippet || ""
@@ -78,7 +43,6 @@ builder.defineCatalogHandler(async ({ id }) => {
 
   return { metas };
 });
-
 builder.defineMetaHandler(async ({ type, id }) => {
     if (type !== "movie" || !id.startsWith("yt_")) {
         return { meta: {} };
@@ -103,6 +67,7 @@ builder.defineMetaHandler(async ({ type, id }) => {
             type: "movie",
             name: video.title,
             poster: "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg",
+            posterShape: "landscape",
             description: video.contentSnippet || ""
         }
     };
