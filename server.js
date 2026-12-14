@@ -69,7 +69,7 @@ builder.defineCatalogHandler(async ({ id }) => {
 
     return {
       id: "yt_" + videoId,
-      type: "movie",
+      posterShape: "landscape",
       name: video.title,
       poster: "https://i.ytimg.com/vi/" + videoId + "/maxresdefault.jpg",
       description: video.contentSnippet || ""
