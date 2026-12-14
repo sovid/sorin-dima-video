@@ -71,7 +71,7 @@ builder.defineCatalogHandler(async ({ id }) => {
       id: "yt_" + videoId,
       posterShape: "landscape",
       name: video.title,
-      poster: "https://i.ytimg.com/vi/" + videoId + "/maxresdefault.jpg",
+      poster: "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg",
       description: video.contentSnippet || ""
     };
   });
