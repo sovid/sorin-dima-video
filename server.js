@@ -25,8 +25,8 @@ const manifest = {
 const builder = new addonBuilder(manifest);
 
 builder.defineCatalogHandler(async () => {
-  const feed = await parser.parseURL(
-    https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}
+const feed = await parser.parseURL(
+    "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID
   );
 
   const metas = feed.items.map(video => {
