@@ -33,10 +33,10 @@ const feed = await parser.parseURL(
     const videoId = video.id.split(":").pop();
 
     return {
-      id: yt_${videoId},
+      id: "yt_" + videoId,
       type: "movie",
       name: video.title,
-      poster: https://i.ytimg.com/vi/${videoId}/hqdefault.jpg,
+      poster: "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg",
       description: video.contentSnippet || ""
     };
   });
@@ -51,7 +51,7 @@ builder.defineStreamHandler(async ({ id }) => {
     streams: [
       {
         title: "Deschide pe YouTube",
-        externalUrl: https://www.youtube.com/watch?v=${videoId}
+        externalUrl: "https://www.youtube.com/watch?v=" + videoId
       }
     ]
   };
