@@ -1,0 +1,16 @@
+{
+  "id": "com.sorindima.video",
+  "version": "1.0.0",
+  "name": "SORIN DIMA VIDEO",
+  "description": "Videoclipurile canalului oficial Sorin Dima",
+  "resources": ["catalog"],
+  "types": ["movie"],
+  "catalogs": [
+    {
+      "type": "movie",
+      "id": "sorin-dima-videos",
+      "name": "SORIN DIMA VIDEO"
+    }
+  ],
+  "idPrefixes": ["yt_"]
+}
