@@ -10,7 +10,7 @@ const manifest = {
   version: "1.0.0",
   name: "SORIN DIMA VIDEO",
   description: "Videoclipurile canalului Sorin Dima",
-  resources: ["catalog", "stream"],
+  resources: ["catalog", "meta", "stream"],
   types: ["movie"],
   catalogs: [
     {
@@ -43,7 +43,35 @@ const feed = await parser.parseURL(
 
   return { metas };
 });
+builder.defineMetaHandler(async ({ type, id }) => {
+    if (type !== "movie" || !id.startsWith("yt_")) {
+        return { meta: {} };
+    }
 
+    const feed = await parser.parseURL(
+        "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID
+    );
+
+    const videoId = id.replace("yt_", "");
+    const video = feed.items.find(item =>
+        item.id.split(":").pop() === videoId
+    );
+
+    if (!video) {
+        return { meta: {} };
+    }
+
+    return {
+        meta: {
+            id: "yt_" + videoId,
+            type: "movie",
+            name: video.title,
+            poster: "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg",
+            posterShape: "landscape",
+            description: video.contentSnippet || ""
+        }
+    };
+});
 builder.defineStreamHandler(async ({ id }) => {
     const videoId = id.replace("yt_", "");
     return {
