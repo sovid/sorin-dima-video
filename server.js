@@ -103,7 +103,6 @@ builder.defineMetaHandler(async ({ type, id }) => {
             type: "movie",
             name: video.title,
             poster: "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg",
-            posterShape: "landscape",
             description: video.contentSnippet || ""
         }
     };
