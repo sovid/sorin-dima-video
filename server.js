@@ -70,7 +70,7 @@ builder.defineCatalogHandler(async ({ id }) => {
       type: "movie",
       posterShape: "landscape",
       name: video.title,
-      poster: "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg",
+      poster: customPoster,
       description: video.contentSnippet || ""
     };
   });
