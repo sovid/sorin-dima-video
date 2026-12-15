@@ -63,7 +63,8 @@ builder.defineCatalogHandler(async ({ id }) => {
     const videoId = video.id.split(":").pop();
   const customPosters = {
   "wW6KsXYiEEU": "https://raw.githubusercontent.com/sovid/sorin-dima-video/f5ec8e333b7cbdd73d44f373a2c7093da05ce414/photo_2026-12-15_12-14-58.jpg",
-  "7sMFGyXOYD0": "https://raw.githubusercontent.com/sovid/sorin-dima-video/a3bf2343369cf45fc01a4cc6ce503349b06654b6/photo_2026-12-15_13-52-56.jpg"
+  "7sMFGyXOYD0": "https://raw.githubusercontent.com/sovid/sorin-dima-video/a3bf2343369cf45fc01a4cc6ce503349b06654b6/photo_2026-12-15_13-52-56.jpg",
+  "PJ0Ug1zzeoc": "https://raw.githubusercontent.com/sovid/sorin-dima-video/3d56345ee1c763542b886356d28c63067865485b/photo_2026-12-15_14-24-22.jpg"
 };
 const customPoster = customPosters[videoId] || "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
 
