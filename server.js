@@ -17,7 +17,7 @@ const manifest = {
     type: "movie",
     id: "sorin-dima-videos",
     name: "Sorin video"
-  } 
+  },
   {
     type: "movie",
     id: "sorin-calatorii",
