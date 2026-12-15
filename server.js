@@ -61,6 +61,9 @@ builder.defineCatalogHandler(async ({ id }) => {
 
   const metas = videos.map(video => {
     const videoId = video.id.split(":").pop();
+    const customPoster = videoId === "wW6KsXYiEEU"
+  ? "https://raw.githubusercontent.com/sovid/sorin-dima-video/f5ec8e333b7cbdd73d44f373a2c7093da05ce414/photo_2026-12-15_12-14-58.jpg"
+  : "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
 
     return {
       id: "yt_" + videoId,
@@ -98,7 +101,7 @@ builder.defineMetaHandler(async ({ type, id }) => {
             id: "yt_" + videoId,
             type: "movie",
             name: video.title,
-            poster: "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg",
+            poster: customPoster,
             description: video.contentSnippet || ""
         }
     };
