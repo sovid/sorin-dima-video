@@ -15,9 +15,9 @@ const manifest = {
  catalogs: [
   {
     type: "movie",
-    id: "sorin-recente",
-    name: "Videoclipuri recente"
-  },
+    id: "sorin-dima-videos",
+    name: "Sorin video"
+  } 
   {
     type: "movie",
     id: "sorin-calatorii",
@@ -28,11 +28,6 @@ const manifest = {
     id: "sorin-tutoriale",
     name: "Tutoriale"
   },
-  {
-    type: "movie",
-    id: "sorin-dima-videos",
-    name: "Sorin video"
-  }
 ],
 idPrefixes: ["yt_"]
 };
